@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Packages
+*.tgz
+
+# Local backups
+*.bundle
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.crt
+*.key
+
+# Local OpenCode state; skills are committed
+.opencode/storage/
+
+# Local review reports
+reports/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

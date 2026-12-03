@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check scaffold
+        id: scaffold
+        shell: bash
+        run: |
+          if [ -f package.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "package.json not found; verification is skipped until scaffold."
+          fi
+
+      - name: Setup Node
+        if: steps.scaffold.outputs.exists == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install
+        if: steps.scaffold.outputs.exists == 'true'
+        run: npm ci
+
+      - name: Typecheck
+        if: steps.scaffold.outputs.exists == 'true'
+        run: npm run typecheck
+
+      - name: Lint
+        if: steps.scaffold.outputs.exists == 'true'
+        run: npm run lint
+
+      - name: Test
+        if: steps.scaffold.outputs.exists == 'true'
+        run: npm test
+
+      - name: Pack check
+        if: steps.scaffold.outputs.exists == 'true'
+        run: npm pack --dry-run
