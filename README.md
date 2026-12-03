@@ -6,7 +6,7 @@
 
 A terminal-native dashboard for OpenCode Go (OpenCode's subscription plan for model usage) that shows which limit binds, how much monthly allowance is really left, and what daily pace is safe until reset.
 
-> **Status: design phase (updated 2026-12-03).** The specification and design documents are complete; implementation has not started. There is no public repository or installable package at this point.
+> **Status: design phase (updated 2026-12-03).** The specification and design documents are complete; implementation has not started. The public repository is [Summist/opencode-go-insights](https://github.com/Summist/opencode-go-insights); there is no installable package yet.
 
 ## Why this
 
